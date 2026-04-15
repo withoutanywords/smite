@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#10263e"/>
+      <stop offset="100%" stop-color="#091522"/>
+    </linearGradient>
+    <radialGradient id="pitGlow" cx="50%" cy="52%" r="38%">
+      <stop offset="0%" stop-color="#5e437d" stop-opacity="0.65"/>
+      <stop offset="100%" stop-color="#5e437d" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1280" height="720" fill="url(#bg)"/>
+  <path d="M0 520 C180 430 300 420 450 470 S760 590 1280 420 L1280 720 L0 720 Z" fill="#183325"/>
+  <path d="M0 300 C180 250 320 240 500 320 S860 410 1280 250 L1280 0 L0 0 Z" fill="#14344f"/>
+  <ellipse cx="640" cy="390" rx="250" ry="150" fill="#1f2435"/>
+  <ellipse cx="640" cy="390" rx="195" ry="116" fill="#2f3248"/>
+  <ellipse cx="640" cy="390" rx="155" ry="88" fill="#241f37"/>
+  <ellipse cx="640" cy="390" rx="128" ry="64" fill="url(#pitGlow)"/>
+  <path d="M320 540 L410 470 L470 510 L380 585 Z" fill="#3f4a40"/>
+  <path d="M960 540 L870 470 L810 510 L900 585 Z" fill="#3f4a40"/>
+  <path d="M425 240 L520 205 L590 242 L505 286 Z" fill="#294056"/>
+  <path d="M855 240 L760 205 L690 242 L775 286 Z" fill="#294056"/>
+  <circle cx="640" cy="390" r="20" fill="#8d63d0" opacity="0.8"/>
+  <circle cx="540" cy="360" r="9" fill="#9b79e1" opacity="0.7"/>
+  <circle cx="735" cy="430" r="12" fill="#9b79e1" opacity="0.55"/>
+</svg>

@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Baron Smite Duel</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Space+Grotesk:wght@500;700&family=Noto+Sans+KR:wght@400;500;700;900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="hero">
+        <div>
+          <p class="eyebrow">REACTION GAME</p>
+          <h1>바론 강타싸움</h1>
+          <p class="hero-copy">
+            챔피언을 고르고, 강타 단계를 선택한 뒤, 바론 체력이 자동으로
+            깎일 때 <strong>A</strong>와 <strong>L</strong>로 강타를 사용하세요.
+          </p>
+        </div>
+        <div class="hero-badges">
+          <span>2인 대전</span>
+          <span>챔피언 선택</span>
+          <span>4단계 강타</span>
+        </div>
+      </header>
+
+      <main class="layout">
+        <section class="setup-card">
+          <div class="section-head">
+            <div>
+              <p class="label">STEP 0</p>
+              <h2>플레이어 이름 설정</h2>
+            </div>
+          </div>
+
+          <div class="name-grid">
+            <label class="name-field">
+              <span>플레이어 1 이름</span>
+              <input id="player1-name-input" type="text" value="플레이어 1" maxlength="12" />
+            </label>
+            <label class="name-field">
+              <span>플레이어 2 이름</span>
+              <input id="player2-name-input" type="text" value="플레이어 2" maxlength="12" />
+            </label>
+          </div>
+
+          <div class="section-head">
+            <div>
+              <p class="label">STEP 1</p>
+              <h2>강타 단계 진행</h2>
+            </div>
+          </div>
+
+          <div id="smite-levels" class="smite-levels stage-track">
+            <div class="smite-level active" data-stage="1">1단계 · 600</div>
+            <div class="smite-level" data-stage="2">2단계 · 800</div>
+            <div class="smite-level" data-stage="3">3단계 · 1000</div>
+            <div class="smite-level" data-stage="4">4단계 · 1200</div>
+            <div class="smite-level" data-stage="5">5단계 · 1400</div>
+          </div>
+          <p class="sub-copy">게임 시작 시 1단계부터 시작하고, 단계가 끝날 때마다 자동으로 다음 단계로 넘어갑니다.</p>
+
+          <div class="section-head champion-head">
+            <div>
+              <p class="label">STEP 2</p>
+              <h2>챔피언 선택</h2>
+            </div>
+            <p class="sub-copy">같은 챔피언을 골라도 되고, 다른 챔피언을 골라도 됩니다.</p>
+          </div>
+
+          <div class="pick-layout">
+            <section class="pick-panel">
+              <div class="pick-top">
+                <div>
+                  <p class="label">PLAYER 1</p>
+                  <h3>파랑팀 · A 키</h3>
+                </div>
+                <div class="picked-preview blue">
+                  <img id="player1-preview-img" alt="플레이어 1 챔피언" />
+                  <strong id="player1-preview-name">아리</strong>
+                </div>
+              </div>
+              <div id="player1-grid" class="champion-grid"></div>
+            </section>
+
+            <section class="pick-panel">
+              <div class="pick-top">
+                <div>
+                  <p class="label">PLAYER 2</p>
+                  <h3>빨강팀 · L 키</h3>
+                </div>
+                <div class="picked-preview red">
+                  <img id="player2-preview-img" alt="플레이어 2 챔피언" />
+                  <strong id="player2-preview-name">야스오</strong>
+                </div>
+              </div>
+              <div id="player2-grid" class="champion-grid"></div>
+            </section>
+          </div>
+
+          <div class="action-row">
+            <button id="start-button" class="action-button primary">게임 시작</button>
+            <button id="reset-button" class="action-button secondary">초기화</button>
+          </div>
+        </section>
+
+        <section class="arena-card">
+          <div class="arena-top">
+            <div>
+              <p class="label">BOSS OBJECTIVE</p>
+              <h2>BARON NASHOR</h2>
+            </div>
+            <div class="state-box">
+              <span class="label">STATE</span>
+              <strong id="state-text">대기 중</strong>
+            </div>
+          </div>
+
+          <div class="battle-hud">
+            <article class="duelist-panel blue">
+              <div class="score-badge blue">
+                <span class="score-label">SCORE</span>
+                <strong id="battle-player1-score">0</strong>
+              </div>
+              <img id="battle-player1-img" alt="플레이어 1 챔피언 이미지" />
+              <div>
+                <p class="label">PLAYER 1</p>
+                <p id="battle-player1-user" class="player-user-name">플레이어 1</p>
+                <h3 id="battle-player1-name">아리</h3>
+                <p class="mini-copy">키: A</p>
+              </div>
+            </article>
+
+            <div class="baron-stage">
+              <img
+                class="rift-image"
+                src="./assets/rift-nest.svg"
+                alt="소환사의 협곡 이미지"
+              />
+              <img
+                class="baron-image"
+                src="./assets/baron-boss.svg"
+                alt="바론 내셔 이미지"
+              />
+              <div id="smite-flash" class="smite-flash"></div>
+              <div id="smite-burst" class="smite-burst"></div>
+              <div id="smite-hit-text" class="smite-hit-text">SMITE!</div>
+              <div class="baron-overlay">
+                <span id="stage-badge">STAGE 1</span>
+              </div>
+            </div>
+
+            <article class="duelist-panel red">
+              <div class="score-badge red">
+                <span class="score-label">SCORE</span>
+                <strong id="battle-player2-score">0</strong>
+              </div>
+              <img id="battle-player2-img" alt="플레이어 2 챔피언 이미지" />
+              <div>
+                <p class="label">PLAYER 2</p>
+                <p id="battle-player2-user" class="player-user-name">플레이어 2</p>
+                <h3 id="battle-player2-name">야스오</h3>
+                <p class="mini-copy">키: L</p>
+              </div>
+            </article>
+          </div>
+
+          <div class="hp-panel">
+            <div class="hp-meta">
+              <span class="label">CURRENT HP</span>
+              <strong id="hp-text">5000</strong>
+            </div>
+            <div class="hp-track">
+              <div id="hp-fill" class="hp-fill"></div>
+            </div>
+            <div class="damage-meta">
+              <span>자동 감소: <strong id="drain-text">20~44</strong></span>
+              <span>선택 강타: <strong id="smite-text">600</strong></span>
+            </div>
+          </div>
+
+          <div class="event-box">
+            <p class="label">BATTLE LOG</p>
+            <div id="log-list" class="log-list">
+              <p>강타 단계와 챔피언을 고른 뒤 게임을 시작하세요.</p>
+            </div>
+          </div>
+
+          <div class="status-row">
+            <p id="player-one-status" class="status ready">파랑팀 준비 완료</p>
+            <p id="player-two-status" class="status ready">빨강팀 준비 완료</p>
+          </div>
+
+          <div class="final-card">
+            <p class="label">FINAL RESULT</p>
+            <div class="score-line">
+              <strong id="score-text">플레이어 1 0 : 0 플레이어 2</strong>
+            </div>
+            <p id="final-result-text" class="final-result-text">아직 매치가 시작되지 않았습니다.</p>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="./script.js"></script>
+  </body>
+</html>
